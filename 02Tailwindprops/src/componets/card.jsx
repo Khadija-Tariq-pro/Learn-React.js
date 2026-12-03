@@ -8,9 +8,9 @@ export default function Card({btnText, text}) {
       />
       <div className="flex flex-col justify-between p-6 space-y-8">
         <div className="space-y-2">
-          <h2 className="text-3xl font-semibold tracking-wide">Lorem</h2>
+          <h2 className="text-3xl font-semibold tracking-wide">{text}</h2>
           <p className="text-gray-400">
-            {text}
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Commodi illum quis tempore deserunt esse enim doloremque repellendus, quo ipsam quod maiores possimus! Odio, libero corrupti mollitia possimus incidunt quos quo.
           </p>
         </div>
         <button
