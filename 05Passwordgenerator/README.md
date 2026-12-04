@@ -1,0 +1,1 @@
+A React project to practice **Hooks** including `useState`, `useCallback`, and `useEffect` to generate random passwords with customizable length, numbers, and special characters.
