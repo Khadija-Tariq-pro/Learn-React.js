@@ -4,6 +4,7 @@ import authservice from '/Appwrite/auth.js';
 import {login , logout} from "/Store/Authslice.js";
 import {Header, Footer} from '/Components/index.js';
 import {Outlet} from 'react-router-dom';
+import PostCard from '../Components/Postcards';
 
 function App() {
   const [loading, setLoading] = useState(true);
@@ -30,7 +31,7 @@ function App() {
   }, [dispatch]);
 
   return !loading ? (
-    <div className='min-h-screen flex flex-wrap content-between bg-gray-400'>
+    <div className='min-h-screen flex flex-wrap content-between'>
       <div className='w-full block'>
         <Header />
         <main>
