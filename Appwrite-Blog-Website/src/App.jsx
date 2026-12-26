@@ -4,7 +4,6 @@ import authservice from '/Appwrite/auth.js';
 import {login , logout} from "/Store/Authslice.js";
 import {Header, Footer} from '/Components/index.js';
 import {Outlet} from 'react-router-dom';
-import PostCard from '../Components/Postcards';
 
 function App() {
   const [loading, setLoading] = useState(true);
