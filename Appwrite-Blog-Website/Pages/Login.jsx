@@ -1,7 +1,7 @@
 import React from 'react'
-import {Login as logincomponent} from '../components/index'
+import {Login as logincomponent} from '../Components/index';
 
-const login = () => {
+const Login = () => {
   return (
     <div className = 'py-8'>
       <logincomponent />
@@ -9,4 +9,4 @@ const login = () => {
   )
 }
 
-export default login
+export default Login

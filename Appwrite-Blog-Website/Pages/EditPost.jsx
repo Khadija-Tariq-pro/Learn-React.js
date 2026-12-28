@@ -3,7 +3,7 @@ import service from '../Appwrite/appwriteConfig'
 import {Container, PostForm} from '../components'
 import { useParams, useNavigate } from 'react-router-dom'
 
-function editPost() {
+function EditPost() {
  const [post, setPosts] = useState(null)
     const {slug} = useParams()
     const navigate = useNavigate()
@@ -28,4 +28,4 @@ function editPost() {
   ) : null
 }
 
-export default editPost
+export default EditPost

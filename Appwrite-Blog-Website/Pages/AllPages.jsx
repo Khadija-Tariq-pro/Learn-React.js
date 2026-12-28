@@ -3,7 +3,7 @@ import service from '../Appwrite/appwriteConfig'
 import {Container} from '../components'
 import PostCard from '../components/PostCards'
 
-function allPages() {
+function AllPages() {
   const [posts, setPosts] = useState([])
 
   useEffect(() => {
@@ -29,4 +29,4 @@ function allPages() {
   )
 }
 
-export default allPages
+export default AllPages

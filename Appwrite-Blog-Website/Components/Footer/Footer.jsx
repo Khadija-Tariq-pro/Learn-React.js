@@ -14,7 +14,7 @@ import {
 
 function Footer() {
   return (
-    <footer className="bg-[#090a0c] text-white rounded-2xl mx-5 mt-8 overflow-hidden">
+    <footer className="w-full bg-[#090a0c] text-white mt-8 overflow-hidden">
 
       {/* Main Footer */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.5fr_0.8fr_0.8fr_0.9fr_1.2fr] gap-10 px-8 md:px-12 py-12">
@@ -103,7 +103,7 @@ function Footer() {
               <FaMapMarkerAlt className="mt-1 text-white shrink-0" />
               <p className="leading-5">
                 123 Inspiration Street<br />
-                New York, USA
+                Lahore, Pakistan
               </p>
             </div>
 

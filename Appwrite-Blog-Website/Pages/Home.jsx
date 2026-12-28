@@ -1,9 +1,9 @@
-import React, {useState, useEffect} from 'react'
+import {useState, useEffect} from 'react'
 import service from '../Appwrite/appwriteConfig'
-import {Container} from '../components/index'
+import {Container} from '../Components/index'
 import PostCard from '../components/PostCards'
 
-function home() {
+function Home() {
   const [posts, setPosts] = useState([])
 
     useEffect(() => {
@@ -44,4 +44,4 @@ function home() {
     )
 }
 
-export default home
+export default Home

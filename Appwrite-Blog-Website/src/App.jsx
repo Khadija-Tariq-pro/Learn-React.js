@@ -1,8 +1,8 @@
 import {useState , useEffect} from 'react';
 import {useDispatch} from 'react-redux';
-import authservice from '/Appwrite/auth.js';
-import {login , logout} from "/Store/Authslice.js";
-import {Header, Footer} from '/Components/index.js';
+import authservice from '../Appwrite/auth.js';
+import {login , logout} from "../Store/Authslice.js";
+import {Header, Footer} from '../Components/index.js';
 import {Outlet} from 'react-router-dom';
 
 function App() {
@@ -12,7 +12,7 @@ function App() {
   useEffect(() => {
     const checkAuthStatus = async () => {
       try {
-        const user = await authservice.getCurrentUser();
+        const user = await authservice.getCurrentuser();
         if (user) {
           dispatch(login(user));
         }
@@ -25,21 +25,20 @@ function App() {
         setLoading(false);
       }
     };
-
     checkAuthStatus();
   }, [dispatch]);
 
   return !loading ? (
-    <div className='min-h-screen flex flex-wrap content-between'>
-      <div className='w-full block'>
+    <div className="min-h-screen flex flex-col">
         <Header />
-        <main>
-        <Outlet />
+
+        <main className="flex-1">
+            <Outlet />
         </main>
+
         <Footer />
-      </div>
     </div>
-  ) : null
+) : null
 }
 
 export default App

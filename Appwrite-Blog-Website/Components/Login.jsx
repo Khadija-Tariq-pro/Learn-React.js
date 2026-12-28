@@ -3,7 +3,7 @@ import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { login as LoginUser } from '../Store/Authslice'
 import { useDispatch } from 'react-redux'
-import { Button, Input } from './index'
+import { Button, Input } from './index.js'
 import authservice from '../Appwrite/auth.js'
 import { useForm } from 'react-hook-form'
 
@@ -15,7 +15,6 @@ const Login = () => {
     const {
         register,
         handleSubmit,
-        formState: { errors }
     } = useForm()
 
     const [error, setError] = useState('')

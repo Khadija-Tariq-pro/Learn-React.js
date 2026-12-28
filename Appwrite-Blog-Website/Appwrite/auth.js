@@ -39,7 +39,7 @@ export class AuthService{
     //Checking if user exists
     async getCurrentuser(){
         try {
-        await this.account.get();  
+        return await this.account.get();  
         }
         catch (error) {
             throw error;

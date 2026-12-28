@@ -1,35 +1,37 @@
 import { Routes, Route } from 'react-router-dom'
 import App from './App'
+import Protected from '../Components/AuthLayout'
 
-import home from '../Pages/Home'
-import login from '../Pages/Login'
-import signup from '../Pages/Signup'
-import allPages from '../Pages/AllPages'
-import addPost from '../Pages/AddPost'
-import editPost from '../Pages/EditPost'
+import Home from '../Pages/Home'
+import Login from '../Pages/Login'
+import Signup from '../Pages/Signup'
+import AllPages from '../Pages/AllPages'
+import AddPost from '../Pages/AddPost'
+import EditPost from '../Pages/EditPost'
+import Post from '../Pages/Post'
 
 function AppRoutes() {
     return (
         <Routes>
             <Route path="/" element={<App />}>
 
-                <Route index element={<home />} />
+                <Route index element={<Home />} />
 
                 <Route
                     path="login"
                     element={
-                        <AuthLayout authentication={false}>
-                            <login />
-                        </AuthLayout>
+                        <Protected authenticated={false}>
+                            <Login />
+                        </Protected>
                     }
                 />
 
                 <Route
                     path="signup"
                     element={
-                        <AuthLayout authentication={false}>
-                            <signup />
-                        </AuthLayout>
+                        <Protected authenticated={false}>
+                            <Signup />
+                        </Protected>
                     }
                 />
 
@@ -38,22 +40,23 @@ function AppRoutes() {
                 <Route
                     path="add-post"
                     element={
-                        <AuthLayout authentication>
-                            <addPost />
-                        </AuthLayout>
+                        <Protected authenticated={true}>
+                            <AddPost />
+                        </Protected>
                     }
                 />
 
                 <Route
                     path="edit-post/:slug"
                     element={
-                        <AuthLayout authentication>
-                            <editPost />
-                        </AuthLayout>
+                        <Protected authenticated={true}>
+                            <EditPost />
+                        </Protected>
                     }
                 />
 
                 <Route path="post/:slug" element={<Post />} />
+                <Route path="all-posts" element={<AllPages />} />
 
             </Route>
         </Routes>

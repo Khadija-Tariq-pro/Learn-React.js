@@ -1,6 +1,6 @@
 import {Container, PostForm} from '../components'
 
-function addPost() {
+function AddPost() {
   return (
     <div className = 'py-8'>
       <Container>
@@ -10,4 +10,4 @@ function addPost() {
   )
 }
 
-export default addPost
+export default AddPost
