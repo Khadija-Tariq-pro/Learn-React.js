@@ -15,6 +15,7 @@ const Login = () => {
     const {
         register,
         handleSubmit,
+        formState: { errors },
     } = useForm()
 
     const [error, setError] = useState('')
@@ -26,7 +27,7 @@ const Login = () => {
             const session = await authservice.login(data)
 
             if (session) {
-                const userData = await authservice.getCurrentUser()
+                const userData = await authservice.getCurrentuser()
 
                 if (userData) {
                     dispatch(LoginUser(userData))
@@ -47,7 +48,7 @@ const Login = () => {
 
                 {/* Heading */}
                 <h2 className="text-center text-2xl font-serif font-bold text-white leading-tight">
-                    Sign in to your account
+                    Login to your account
                 </h2>
 
                 <p className="mt-3 text-center text-sm text-gray-400">
@@ -119,7 +120,7 @@ const Login = () => {
                             type="submit"
                             className="w-full"
                         >
-                            Sign in
+                            Login
                         </Button>
 
                     </div>

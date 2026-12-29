@@ -7,8 +7,8 @@ import Select from "./Select.jsx";
 import RTE from "./RTE.jsx";
 import Input from "./Input.jsx";
 import Signup from "./Signup.jsx";
-import PostForm from "./PostForm/Postform.jsx";
+import Postform from "./PostForm/Postform.jsx";
 import PostCard from "./PostCards.jsx"
 import Login from "./Login.jsx";
 
-export { Header, Footer, Container, LogoutBtn, Button, Select, RTE, Input, Signup, PostForm, PostCard, Login };
+export { Header, Footer, Container, LogoutBtn, Button, Select, RTE, Input, Signup, Postform, PostCard, Login };

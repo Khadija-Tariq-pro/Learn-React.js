@@ -16,41 +16,43 @@ export class Service{
     }
 
     //post related services
-    async createPost({title, slug , content, featuredImage,userId, status }){
-        try {
-            return await this.databases.createDocument(
-                config.appwritDatabaseid,
-                config.appwriteCollectionid,
-                slug,
-                {
-                   title,
-                   content,
-                   featuredImage,
-                   userId,
-                   status
-                }
-            )
-        } catch (error) {
-            throw error;
-        }
+    async createPost({ title, slug, content, featuredImage, userId, status }) {
+    try {
+        return await this.databases.createDocument(
+            config.appwritDatabaseid,
+            config.appwriteCollectionid,
+            slug,
+            {
+                Title: title,
+                Content: content,
+                FeaturedImage: featuredImage,
+                UserId: userId,
+                Status: status
+            }
+        )
+    } catch (error) {
+        console.log("Create Post Error:", error)
+        throw error
     }
-    async updatePost( slug ,{title, content, featuredImage,status }){
-        try {
-            return await this.databases.updateDocument(
-                config.appwritDatabaseid,
-                config.appwriteCollectionid,
-                slug,
-                {
-                   title,
-                   content,
-                   featuredImage,
-                   status
-                }
-            )
-        } catch (error) {
-            throw error;
-        }
+}
+    async updatePost(slug, { title, content, featuredImage, status }) {
+    try {
+        return await this.databases.updateDocument(
+            config.appwritDatabaseid,
+            config.appwriteCollectionid,
+            slug,
+            {
+                Title: title,
+                Content: content,
+                FeaturedImage: featuredImage,
+                Status: status
+            }
+        )
+    } catch (error) {
+        console.log("Update Post Error:", error)
+        throw error
     }
+}
     async deletePost( slug){
         try {
             await this.databases.deleteDocument(
@@ -74,7 +76,7 @@ export class Service{
             throw error;
         }
     }
-    async getPosts(queries = [Query.equal("status", "active")]){
+    async getPosts(queries = [Query.equal("status", true)]){
         try {
             return await this.databases.listDocuments(
                 config.appwritDatabaseid,

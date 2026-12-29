@@ -21,18 +21,18 @@ function PostCard({ $id, title, featuredImage, views = 0 }) {
 
         {/* Featured Image */}
         <div className="w-full mb-4 overflow-hidden rounded-lg">
-          <img
-            src={service.getFilePreview(featuredImage)}
-            alt={title}
-            className="
-              w-full
-              h-52
-              object-cover
-              rounded-lg
-              group-hover:scale-105
-              transition-transform duration-500
-            "
-          />
+           {featuredImage ? (
+            <img
+                src={service.getFilePreview(featuredImage).toString()}
+                alt={title}
+                className="rounded-xl w-full h-48 object-cover"
+            />
+        ) : (
+            <div className="w-full h-48 flex items-center justify-center bg-gray-900 text-gray-400">
+                No image available
+            </div>
+        )}
+
         </div>
 
         {/* Post Title */}

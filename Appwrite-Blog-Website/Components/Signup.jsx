@@ -34,7 +34,7 @@ const Signup = () => {
     }
 
     return (
-        <div className="flex items-center justify-center w-full min-h-screen bg-[#090a0c] px-4 py-10">
+        <div className="flex items-center justify-center w-full min-h-[calc(100vh-5rem)] bg-[#090a0c] px-4 py-10">
 
             <div className="mx-auto w-full max-w-lg bg-[#111315] rounded-2xl p-8 sm:p-10 border border-gray-800 shadow-xl">
 
@@ -50,7 +50,7 @@ const Signup = () => {
                         to="/login"
                         className="font-semibold text-teal-400 hover:text-teal-300 transition-colors duration-200 hover:underline"
                     >
-                        Sign In
+                        Login
                     </Link>
                 </p>
 

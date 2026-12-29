@@ -1,10 +1,10 @@
-import {Container, PostForm} from '../components'
+import {Container, Postform} from '../Components/index'
 
 function AddPost() {
   return (
     <div className = 'py-8'>
       <Container>
-        <PostForm />
+        <Postform />
       </Container>
     </div>
   )

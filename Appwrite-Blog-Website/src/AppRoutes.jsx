@@ -18,7 +18,7 @@ function AppRoutes() {
                 <Route index element={<Home />} />
 
                 <Route
-                    path="login"
+                    path="/login"
                     element={
                         <Protected authenticated={false}>
                             <Login />
@@ -27,7 +27,7 @@ function AppRoutes() {
                 />
 
                 <Route
-                    path="signup"
+                    path="/signup"
                     element={
                         <Protected authenticated={false}>
                             <Signup />
@@ -35,10 +35,14 @@ function AppRoutes() {
                     }
                 />
 
-                <Route path="all-posts" element={<allPages />} />
+                <Route path="/all-posts" element={
+                    <Protected authenticated>
+                    <AllPages />
+                    </Protected>
+                    } />
 
                 <Route
-                    path="add-post"
+                    path="/add-post"
                     element={
                         <Protected authenticated={true}>
                             <AddPost />
@@ -56,7 +60,6 @@ function AppRoutes() {
                 />
 
                 <Route path="post/:slug" element={<Post />} />
-                <Route path="all-posts" element={<AllPages />} />
 
             </Route>
         </Routes>

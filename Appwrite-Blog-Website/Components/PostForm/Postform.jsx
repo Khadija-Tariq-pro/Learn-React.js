@@ -5,48 +5,61 @@ import service from "../../Appwrite/appwriteConfig.js"
 import {useNavigate} from 'react-router-dom'
 import {useSelector} from 'react-redux'
 
-function Postform(post) {
+function Postform({post}) {
     const {register, handleSubmit, watch, setValue, control, getValues} = useForm({
         defaultValues: {
             title: post?.title || '',
             slug: post?.slug || '',
-            status: post?.status || 'draft',
+            status: post?.status || 'active',
             content: post?.content || '',}
     })
     const navigate = useNavigate()
-    const userData = useSelector((state) => state.user.userData)
+    const userData = useSelector((state) => state.auth.user)
 
     const submit = async (data) => {
-        if (post){
-            const file = data.featuredImage[0] ? service.uploadFile(data.featuredImage[0]) : null;
-
-        if (file){
-            service.deleteFile(post.featuredImage)
+    try {
+        if (!userData?.$id) {
+            throw new Error("User is not authenticated. Please login again.");
         }
-        const updatedPost = await service.updatePost(post.$id, {
-            ...data,
-            featuredImage : file ? file.$id : undefined,})
 
-            if (updatedPost){
-                navigate(`/post/${updatedPost.$id}`)
-            }  
-        }
-        else{
-            const file = data.featuredImage[0] ? service.uploadFile(data.featuredImage[0]) : null;
+        const file = data.featuredImage?.[0]
+            ? await service.uploadFile(data.featuredImage[0])
+            : null;
 
-            if (file){
-                const fileId = file.$id;
-                data.featuredImage = fileId;
-                const newPost = await service.createPost({
-                    ...data,
-                    userData : userData.$id,
-                })
-                if (newPost){
-                    navigate(`/post/${newPost.$id}`)
-                }
+        if (post) {
+            if (file) {
+                await service.deleteFile(post.featuredImage);
             }
-        } 
+
+            const updatedPost = await service.updatePost(post.$id, {
+                ...data,
+                featuredImage: file ? file.$id : post.featuredImage,
+            });
+
+            if (updatedPost) {
+                navigate('/all-posts');
+            }
+        } else {
+            if (!file) {
+                throw new Error("Please select a featured image.");
+            }
+
+            const newPost = await service.createPost({
+                ...data,
+                featuredImage: file.$id,
+                userId: userData.$id,
+            });
+
+            if (newPost) {
+                alert("Your post has been published successfully!");
+                navigate('/all-posts');
+            }
         }
+    } catch (error) {
+        console.error("Post submission failed:", error);
+        alert(error.message || "Something went wrong while publishing.");
+    }
+};
 
     const slugTransform = useCallback((value) => {
         if (value && typeof value === 'string'){
@@ -115,7 +128,7 @@ function Postform(post) {
             type="file"
             className="mb-4 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-teal-500/10 file:text-teal-400 file:font-medium hover:file:bg-teal-500/20 file:cursor-pointer"
             accept="image/png, image/jpg, image/jpeg, image/gif"
-            {...register("image", { required: !post })}
+            {...register("featuredImage", { required: !post })}
         />
 
         {/* Existing Featured Image */}
@@ -135,11 +148,14 @@ function Postform(post) {
 
         {/* Post Status */}
         <Select
-            options={["active", "inactive"]}
-            label="Status"
-            className="mb-4"
-            {...register("status", { required: true })}
-        />
+    options={["active", "inactive"]}
+    label="Status"
+    className="mb-4"
+    {...register("status", {
+        required: true,
+        setValueAs: (value) => value === "active"
+    })}
+/>
 
         {/* Submit Button */}
         <Button

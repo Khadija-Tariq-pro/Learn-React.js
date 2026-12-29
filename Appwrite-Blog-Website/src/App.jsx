@@ -29,7 +29,7 @@ function App() {
   }, [dispatch]);
 
   return !loading ? (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-[#090a0c]">
         <Header />
 
         <main className="flex-1">
