@@ -12,7 +12,7 @@ function App() {
   useEffect(() => {
     const checkAuthStatus = async () => {
       try {
-        const user = await authservice.getCurrentuser();
+        const user = await authservice.getCurrentUser();
         if (user) {
           dispatch(login(user));
         }

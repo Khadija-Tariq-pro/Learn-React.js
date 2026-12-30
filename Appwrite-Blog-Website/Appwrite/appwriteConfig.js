@@ -65,29 +65,93 @@ export class Service{
             throw error;
         }
     }
-    async getPost( slug){
+    
+    // Converts Appwrite document attributes into camelCase
+    // so they match the properties used in React components.
+    normalizePost(post) {
+    // Return null if no post is received.
+    if (!post) return null;
+
+        return {
+        ...post,
+
+        // Map Appwrite attributes to frontend properties.
+        title: post.Title,
+        content: post.Content,
+        featuredImage: post.FeaturedImage,
+        userId: post.UserId,
+        status: post.Status,
+
+        // Use 0 as the default view count if Views is not set.
+        views: post.views ?? 0
+    };
+    }
+
+    // Fetches a single post from Appwrite using its document ID.
+    async getPost(slug) {
         try {
-            return await this.databases.getDocument(
+            const post = await this.databases.getDocument(
                 config.appwritDatabaseid,
                 config.appwriteCollectionid,
                 slug
-            )
+            );
+
+            // Normalize the post before returning it to the frontend.
+            return this.normalizePost(post);
+
         } catch (error) {
-            throw error;
+            // Log the error if the requested post cannot be retrieved.
+            console.log("Get Post Error:", error);
+            return null;
         }
     }
-    async getPosts(queries = [Query.equal("status", true)]){
+
+    // Fetches multiple posts from Appwrite.
+    // By default, retrieves only published posts (Status = true).
+    async getPosts(queries = [Query.equal("Status", true)]) {
         try {
-            return await this.databases.listDocuments(
+            const response = await this.databases.listDocuments(
                 config.appwritDatabaseid,
                 config.appwriteCollectionid,
-                queries,
-            )
+                queries
+            );
+
+            // Normalize every post so React components
+            // can consistently access camelCase properties.
+            return {
+                ...response,
+                documents: response.documents.map(
+                    (post) => this.normalizePost(post)
+                )
+            };
+
         } catch (error) {
-            console.log("Appwrite serive :: getPosts :: error", error);
-            return false
+            // Log the error and return false if fetching fails.
+            console.log("Get Posts Error:", error);
+            return false;
         }
     }
+
+    // Increment the view count of a post.
+    async incrementPostViews(postId, currentViews = 0) {
+        try {
+            const updatedPost = await this.databases.updateDocument(
+                config.appwritDatabaseid,
+                config.appwriteCollectionid,
+                postId,
+                {
+                    views: currentViews + 1
+                }
+            );
+
+            return this.normalizePost(updatedPost);
+
+        } catch (error) {
+            console.error("Increment Post Views Error:", error);
+            return null;
+        }
+    }
+
     // file upload service
 
     async uploadFile(file){
@@ -114,12 +178,12 @@ export class Service{
             return false
         }
     }
-    getFilePreview(fileId){
-        return this.storage.getFilePreview(
-            config.appwriteBucketid,
-            fileId
-        )
-    }
+    getFileView(fileId) {
+    return this.storage.getFileView(
+        config.appwriteBucketid,
+        fileId
+    );
+}
 
 }
 

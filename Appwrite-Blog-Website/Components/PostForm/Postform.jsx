@@ -139,10 +139,10 @@ function Postform({post}) {
                 </p>
 
                 <img
-                    src={service.getFilePreview(post.featuredImage)}
-                    alt={post.title}
-                    className="w-full h-48 object-cover rounded-lg"
-                />
+    src={service.getFileView(post.featuredImage).toString()}
+    alt={post.title}
+    className="w-full h-48 object-cover rounded-lg"
+/>
             </div>
         )}
 

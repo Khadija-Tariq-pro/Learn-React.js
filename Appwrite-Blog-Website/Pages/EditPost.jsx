@@ -1,31 +1,78 @@
-import React, {useState, useEffect} from 'react'
+
+import React, { useState, useEffect } from 'react'
 import service from '../Appwrite/appwriteConfig'
-import {Container, PostForm} from '../components'
+import { Container, Postform } from '../Components/index'
 import { useParams, useNavigate } from 'react-router-dom'
 
 function EditPost() {
- const [post, setPosts] = useState(null)
-    const {slug} = useParams()
+    const [post, setPost] = useState(null)
+    const [loading, setLoading] = useState(true)
+
+    const { slug } = useParams()
     const navigate = useNavigate()
 
     useEffect(() => {
-        if (slug) {
-            service.getPost(slug).then((post) => {
-                if (post) {
-                    setPosts(post)
+        const fetchPost = async () => {
+            try {
+                if (!slug) {
+                    navigate('/')
+                    return
                 }
-            })
-        } else {
-            navigate('/')
+
+                const response = await service.getPost(slug)
+
+                if (response) {
+                    const formattedPost = {
+                        ...response,
+                        title: response.Title ?? response.title,
+                        slug: response.$id,
+                        content: response.Content ?? response.content,
+                        featuredImage: response.FeaturedImage ?? response.featuredImage,
+                        userId: response.UserId ?? response.userId,
+                        status:
+                            (response.Status ?? response.status) === true ||
+                            (response.Status ?? response.status) === 'active'
+                                ? 'active'
+                                : 'inactive'
+                    }
+
+                    setPost(formattedPost)
+                } else {
+                    navigate('/')
+                }
+
+            } catch (error) {
+                console.error('Error fetching post for editing:', error)
+                navigate('/')
+            } finally {
+                setLoading(false)
+            }
         }
+
+        fetchPost()
     }, [slug, navigate])
-  return post ? (
-    <div className='py-8'>
-        <Container>
-            <PostForm post={post} />
-        </Container>
-    </div>
-  ) : null
+
+    if (loading) {
+        return (
+            <div className="min-h-screen bg-[#090a0c] flex justify-center items-center text-gray-300">
+                Loading post...
+            </div>
+        )
+    }
+
+    return post ? (
+        <div className="w-full min-h-screen bg-[#090a0c] py-8 text-white">
+            <Container>
+
+                <h1 className="text-3xl font-bold text-white mb-8">
+                    Edit Your Post
+                </h1>
+
+                <Postform post={post} />
+
+            </Container>
+        </div>
+    ) : null
 }
 
 export default EditPost

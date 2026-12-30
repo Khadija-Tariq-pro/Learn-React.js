@@ -51,7 +51,7 @@ function AppRoutes() {
                 />
 
                 <Route
-                    path="edit-post/:slug"
+                    path="/edit-post/:slug"
                     element={
                         <Protected authenticated={true}>
                             <EditPost />

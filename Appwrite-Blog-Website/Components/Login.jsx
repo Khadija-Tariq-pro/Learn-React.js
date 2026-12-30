@@ -21,13 +21,14 @@ const Login = () => {
     const [error, setError] = useState('')
 
     const loginHandler = async (data) => {
+        console.log("Login form data:", data)
         setError('')
 
         try {
             const session = await authservice.login(data)
 
             if (session) {
-                const userData = await authservice.getCurrentuser()
+                const userData = await authservice.getCurrentUser()
 
                 if (userData) {
                     dispatch(LoginUser(userData))

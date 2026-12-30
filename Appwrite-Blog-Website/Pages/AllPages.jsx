@@ -11,7 +11,7 @@ function AllPages() {
     useEffect(() => {
         const fetchPosts = async () => {
             try {
-                const response = await service.getPosts([])
+                const response = await service.getPosts()
 
                 if (response) {
                     const formattedPosts = response.documents.map((post) => ({
@@ -35,33 +35,46 @@ function AllPages() {
         fetchPosts()
     }, [])
 
-    if (loading) {
-        return (
-            <div className="text-white text-center py-10">
-                Loading posts...
-            </div>
-        )
-    }
-
     return (
-        <div className="w-full py-8">
+        <div className="w-full min-h-screen bg-white pt-4 pb-10">
             <Container>
-                {posts.length > 0 ? (
-                    <div className="flex flex-wrap">
+
+                {/* Page Heading */}
+                <div className="mb-10 text-center">
+                    <h1 className="text-3xl sm:text-4xl font-bold text-gray-900">
+                        All Posts
+                    </h1>
+                    <p className="mt-3 text-gray-500 text-sm sm:text-base">
+                        Explore all the latest stories and articles.
+                    </p>
+                    <div className="mb-7 text-center"></div>
+                </div>
+
+                {/* Loading State */}
+                {loading ? (
+                    <p className="text-center text-gray-500 py-16">
+                        Loading posts...
+                    </p>
+                ) : posts.length > 0 ? (
+
+                    /* Posts Grid */
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
                         {posts.map((post) => (
-                            <div
+                            <PostCard
                                 key={post.$id}
-                                className="p-2 w-full sm:w-1/2 lg:w-1/4"
-                            >
-                                <PostCard {...post} />
-                            </div>
+                                {...post}
+                            />
                         ))}
                     </div>
+
                 ) : (
-                    <p className="text-center text-gray-400 py-10">
-                        No posts available yet.
-                    </p>
+                    <div className="text-center py-16">
+                        <p className="text-gray-500 text-lg">
+                            No posts available yet.
+                        </p>
+                    </div>
                 )}
+
             </Container>
         </div>
     )
