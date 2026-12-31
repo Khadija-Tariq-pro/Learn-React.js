@@ -85,29 +85,6 @@ Through this project, I aim to gain practical experience in:
 - Understanding separation of concerns and abstraction.
 - Writing scalable and organized code.
 
-## 🚧 Development Status
-
-<details>
-<summary>Current Progress</summary>
-
-- [x] React project initialization.
-- [x] Appwrite project setup.
-- [x] Initial backend configuration.
-- [x] Database setup and configuration.
-- [ ] Backend service abstraction.
-- [ ] User registration.
-- [ ] User login and logout.
-- [ ] Create blog posts.
-- [ ] Display blog posts.
-- [ ] Update blog posts.
-- [ ] Delete blog posts.
-- [ ] Complete frontend integration.
-- [ ] Testing and final refinements.
-
-</details>
-
-This project is actively under development. Features will be added and documented as the development progresses.
-
 ## 💡 My Development Philosophy
 
 I'm building this project with the intention of understanding what happens behind the scenes rather than simply making something that works.
