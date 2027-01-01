@@ -1,3 +1,5 @@
+// Environment varibles are stored in .env file and imported here to be used in the application for best practices. This is a production grade approach.
+
 const config = {
     appwriteurl: String(import.meta.env.VITE_APPWRITE_URL),
     appwriteProjectid: String(import.meta.env.VITE_APPWRITE_PROJECT_ID),
